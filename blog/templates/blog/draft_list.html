@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes brouillons · Mon blog Django{% endblock %}
+
+{% block content %}
+  <h1>Mes brouillons</h1>
+
+  <p><a class="button" href="{% url 'blog:post_create' %}">＋ Nouvel article</a></p>
+
+  {% for post in posts %}
+    <article class="post-card">
+      <p class="post-meta">
+        {% if post.category %}<span class="badge">{{ post.category.name }}</span>{% endif %}
+        <span class="badge draft">Brouillon</span>
+        Modifié le {{ post.updated_at|date:'d F Y à H:i' }}
+      </p>
+      <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+      <p class="post-excerpt">{{ post.excerpt }}</p>
+      <p>
+        <a href="{% url 'blog:post_update' post.pk %}">Modifier</a> ·
+        <a href="{% url 'blog:post_delete' post.pk %}">Supprimer</a>
+      </p>
+    </article>
+  {% empty %}
+    <div class="empty-state">
+      <p>Vous n’avez aucun brouillon.</p>
+    </div>
+  {% endfor %}
+{% endblock %}

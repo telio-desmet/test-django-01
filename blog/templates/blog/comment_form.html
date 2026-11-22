@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Ajouter un commentaire · Mon blog Django{% endblock %}
+
+{% block content %}
+  <h1>Laisser un commentaire</h1>
+  <p class="muted">Article : <a href="{{ post.get_absolute_url }}">{{ post.title }}</a></p>
+
+  <form method="post" class="form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <button type="submit" class="button">Envoyer</button>
+      <a href="{{ post.get_absolute_url }}" class="button secondary">Annuler</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion · Mon blog Django{% endblock %}
+
+{% block content %}
+  <div class="auth-box">
+    <h1>Connexion</h1>
+    <p class="muted">Connectez-vous pour écrire des articles et voir vos brouillons.</p>
+
+    <form method="post" class="form-card">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="button">Se connecter</button>
+    </form>
+
+    <p class="muted small-note">
+      Pas encore de compte ? Demandez à un administrateur de vous en créer un via
+      <code>/admin/</code>.
+    </p>
+  </div>
+{% endblock %}

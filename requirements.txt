@@ -1,0 +1,2 @@
+# Version utilisée pour ce projet de démonstration.
+Django==6.1.3

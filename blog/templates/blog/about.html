@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}À propos · Mon blog Django{% endblock %}
+
+{% block content %}
+  <section class="prose">
+    <h1>À propos de ce projet</h1>
+
+    <p>
+      Ce blog est un <strong>projet de démonstration</strong> : il existe surtout pour
+      montrer comment les pièces de Django s’assemblent. Chaque écran correspond à
+      une notion précise (modèle, QuerySet, vue générique, formulaire, permission...).
+    </p>
+
+    <h2>Ce que vous pouvez faire ici</h2>
+    <ul>
+      <li>Lire les articles publiés, les filtrer par catégorie ou par tag, les rechercher.</li>
+      <li>Laisser un commentaire : il sera invisible tant qu’un admin ne l’a pas approuvé.</li>
+      <li>Vous connecter pour écrire, modifier et supprimer <em>vos</em> articles.</li>
+      <li>Gérer le contenu depuis l’interface d’administration <code>/admin/</code>.</li>
+    </ul>
+
+    <h2>Comment c’est construit</h2>
+    <p>
+      Une requête arrive dans <code>config/urls.py</code>, est dispatchée vers une vue de
+      <code>blog/views.py</code>, qui interroge la base via les modèles de
+      <code>blog/models.py</code>, puis rend un template de
+      <code>blog/templates/blog/</code>. Le tout est expliqué en détail dans le
+      <code>README.md</code> du projet.
+    </p>
+
+    <p class="muted">Bon voyage dans le code 👋</p>
+  </section>
+{% endblock %}

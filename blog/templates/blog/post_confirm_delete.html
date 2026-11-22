@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer « {{ post.title }} » · Mon blog Django{% endblock %}
+
+{% block content %}
+  <div class="confirm-box">
+    <h1>Supprimer cet article ?</h1>
+    <p>Vous êtes sur le point de supprimer « <strong>{{ post.title }}</strong> ». Cette action est irréversible.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button type="submit" class="button danger">Oui, supprimer</button>
+        <a href="{{ post.get_absolute_url }}" class="button secondary">Annuler</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

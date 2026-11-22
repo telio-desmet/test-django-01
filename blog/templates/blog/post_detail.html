@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} · Mon blog Django{% endblock %}
+
+{% block content %}
+  <article class="article">
+    <header class="article-header">
+      <p class="post-meta">
+        {% if post.category %}
+          <a class="badge" href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
+        {% endif %}
+        <time datetime="{{ post.published_at|date:'c' }}">
+          {% if post.published_at %}Publié le {{ post.published_at|date:'d F Y' }}{% else %}Brouillon{% endif %}
+        </time>
+        · par {{ post.author.username }}
+      </p>
+
+      <h1>{{ post.title }}</h1>
+
+      {% if post.lead %}<p class="lead">{{ post.lead }}</p>{% endif %}
+
+      <p class="post-tags">
+        {% for tag in post.tags.all %}
+          <a href="{{ tag.get_absolute_url }}">#{{ tag.name }}</a>
+        {% endfor %}
+      </p>
+
+      {% if user == post.author or user.is_superuser %}
+        <div class="article-actions">
+          <a class="button small" href="{% url 'blog:post_update' post.pk %}">Modifier</a>
+          <a class="button small danger" href="{% url 'blog:post_delete' post.pk %}">Supprimer</a>
+        </div>
+      {% endif %}
+    </header>
+
+    <div class="article-body">{{ post.body|linebreaks }}</div>
+  </article>
+
+  <section class="comments">
+    <h2>Commentaires ({{ comments.count }})</h2>
+
+    {% for comment in comments %}
+      <div class="comment">
+        <p class="comment-meta">
+          <strong>{{ comment.author }}</strong>
+          <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:'d F Y à H:i' }}</time>
+        </p>
+        <p>{{ comment.body|linebreaksbr }}</p>
+      </div>
+    {% empty %}
+      <p class="muted">Aucun commentaire approuvé pour le moment. Soyez le premier !</p>
+    {% endfor %}
+
+    <h3>Laisser un commentaire</h3>
+    <p class="muted small-note">Les commentaires sont visibles après modération.</p>
+
+    <form method="post" action="{% url 'blog:comment_create' post.pk %}" class="form-card">
+      {% csrf_token %}
+      {{ comment_form.as_p }}
+      <button type="submit" class="button">Envoyer</button>
+    </form>
+  </section>
+
+  <p class="back-link"><a href="{% url 'blog:post_list' %}">← Retour aux articles</a></p>
+{% endblock %}

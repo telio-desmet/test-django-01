@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Nouvel article{% endif %} · Mon blog Django{% endblock %}
+
+{% block content %}
+  <h1>{% if form.instance.pk %}Modifier l’article{% else %}Écrire un nouvel article{% endif %}</h1>
+
+  <form method="post" class="form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <button type="submit" class="button">Enregistrer</button>
+      <a href="{% if form.instance.pk %}{{ form.instance.get_absolute_url }}{% else %}{% url 'blog:post_list' %}{% endif %}" class="button secondary">Annuler</a>
+    </div>
+  </form>
+{% endblock %}
